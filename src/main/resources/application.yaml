@@ -1,0 +1,61 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: backend
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/chatapp
+    username: postgres
+    password: root123
+    driverClassName: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 3000ms
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+
+  jwt:
+    secret: "404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970"
+    expiration: 86400000        # 24 soat (ms)
+    refresh-expiration: 604800000  # 7 kun (ms)
+
+  # MinIO
+  minio:
+    url: http://localhost:9000
+    access-key: minioadmin
+    secret-key: minioadmin
+    bucket: chatapp-files
+  graphql:
+    cors:
+      allow-credentials:
+        -http://localhost:5173
+        -http://localhost:3000
+
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: sizning@gmail.com
+    password: app_password_bu_yerga
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
